@@ -10,6 +10,7 @@ npm run dev
 ```
 
 Brauzerdə `http://localhost:5173` açılır.
+Deploy `https://multiplatform-programming-project.vercel.app`
 
 ## Fayl strukturu
 
