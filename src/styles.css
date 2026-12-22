@@ -1,0 +1,374 @@
+/* ---------- Rənglər (açıq və tünd tema) ---------- */
+:root {
+  --purple: #a729f5;
+  --green: #26d782;
+  --red: #ee5454;
+
+  --bg: #f4f6fa;
+  --card: #ffffff;
+  --text: #313e51;
+  --muted: #626c7f;
+  --shadow: 0 16px 40px rgba(143, 160, 193, 0.14);
+}
+
+[data-theme='dark'] {
+  --bg: #313e51;
+  --card: #3b4d66;
+  --text: #ffffff;
+  --muted: #abc1e1;
+  --shadow: 0 16px 40px rgba(49, 62, 81, 0.5);
+}
+
+/* ---------- Ümumi ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: 'Rubik', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background 0.2s, color 0.2s;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+/* yalnız ekran oxuyucular üçün görünən mətn */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+
+.app {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* ---------- Header ---------- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 56px;
+  margin-bottom: 48px;
+}
+
+.header-subject {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.icon-box {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+/* ---------- Tema düyməsi ---------- */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+}
+
+.switch {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--purple);
+}
+
+.switch-knob {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+}
+
+.switch[aria-checked='true'] .switch-knob {
+  transform: translateX(20px);
+}
+
+/* ---------- İki sütunlu düzən ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.title {
+  font-size: 64px;
+  font-weight: 300;
+  line-height: 1.05;
+}
+
+.title strong {
+  display: block;
+  font-weight: 500;
+}
+
+.hint {
+  margin-top: 16px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.question {
+  margin-top: 12px;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* ---------- Progress ---------- */
+.progress {
+  margin-top: 48px;
+  height: 16px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--card);
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--purple);
+  transition: width 0.3s;
+}
+
+/* ---------- Mövzu seçimi və cavab variantları ---------- */
+.options,
+.answers {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.option,
+.answer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 14px;
+  border: 3px solid transparent;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  font-size: 22px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.option:hover {
+  border-color: var(--purple);
+}
+
+.answer {
+  cursor: pointer;
+}
+
+.letter {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: #f4f6fa;
+  color: var(--muted);
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.answer-text {
+  flex: 1;
+}
+
+.answer:hover:not(.correct):not(.wrong) .letter {
+  background: #f6e7ff;
+  color: var(--purple);
+}
+
+.answer.selected {
+  border-color: var(--purple);
+}
+
+.answer.selected .letter {
+  background: var(--purple);
+  color: #fff;
+}
+
+.answer.correct {
+  border-color: var(--green);
+}
+
+.answer.correct .letter {
+  background: var(--green);
+  color: #fff;
+}
+
+.answer.wrong {
+  border-color: var(--red);
+}
+
+.answer.wrong .letter {
+  background: var(--red);
+  color: #fff;
+}
+
+/* klaviatura ilə fokus (radio gizlidir, ona görə label-i vurğulayırıq) */
+.answer:has(input:focus-visible) {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+
+/* ---------- Düymə və xəta ---------- */
+.btn {
+  width: 100%;
+  margin-top: 16px;
+  padding: 22px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--purple);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 500;
+  box-shadow: var(--shadow);
+}
+
+.btn:hover {
+  opacity: 0.6;
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+  color: var(--red);
+  font-size: 22px;
+}
+
+.error svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* ---------- Nəticə ---------- */
+.score-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px;
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.score {
+  margin-top: 24px;
+  font-size: 144px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.score-card .hint {
+  font-style: normal;
+}
+
+/* ---------- Planşet və telefon ---------- */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .title {
+    font-size: 48px;
+  }
+
+  .question {
+    font-size: 28px;
+  }
+
+  .header {
+    margin-bottom: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app {
+    padding: 16px;
+  }
+
+  .title {
+    font-size: 40px;
+  }
+
+  .question {
+    font-size: 22px;
+  }
+
+  .option,
+  .answer {
+    font-size: 18px;
+    padding: 10px;
+    border-radius: 12px;
+  }
+
+  .btn {
+    padding: 16px;
+    font-size: 18px;
+    border-radius: 12px;
+  }
+
+  .score {
+    font-size: 96px;
+  }
+
+  .score-card {
+    padding: 32px 16px;
+  }
+}
